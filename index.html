@@ -6,6 +6,9 @@
   <meta name="description" content="MD. Abdur Rahman — IT Professional, Graphic Designer and Data Management Specialist.">
   <title>MD. Abdur Rahman | Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pdf-tool.css">
+  <script src="pdf-lib.min.js" defer></script>
+  <script src="pdf-tool.js" defer></script>
 </head>
 <body>
 
@@ -118,9 +121,18 @@
       </article>
 
       <article class="card">
-        <div class="card-icon">📊</div>
-        <h3>Data & Document Projects</h3>
-        <p>Excel-Based Solutions, Data Cleaning, Data Entry, Document Processing, Spreadsheet Formatting and Structured Data Management.</p>
+        <details class="pdf-project-details">
+          <summary class="pdf-project-summary">
+            <span class="card-icon" aria-hidden="true">📊</span>
+            <h3>Data &amp; Document Projects</h3>
+            <span class="pdf-project-description">Excel-Based Solutions, Data Cleaning, Data Entry, Document Processing, Spreadsheet Formatting and Structured Data Management.</span>
+          </summary>
+          <button class="pdf-project-launch" type="button" aria-haspopup="dialog" aria-controls="pdf-tool-dialog">
+            <span class="pdf-project-file" aria-hidden="true">PDF</span>
+            <strong>PDF Merge &amp; Split</strong>
+            <span class="pdf-project-arrow" aria-hidden="true">↗</span>
+          </button>
+        </details>
       </article>
 
       <article class="card">
@@ -204,6 +216,53 @@
     </div>
   </section>
 </main>
+
+<dialog id="pdf-tool-dialog" class="pdf-tool-dialog" aria-labelledby="pdf-tool-title">
+  <div class="pdf-tool-panel">
+    <button type="button" class="pdf-tool-close" aria-label="Close PDF tool">×</button>
+    <h2 id="pdf-tool-title">PDF Merge &amp; Split</h2>
+
+    <div class="pdf-tool-modes" role="group" aria-label="PDF operation">
+      <button type="button" data-pdf-mode="merge" aria-pressed="true" autofocus>Merge PDF</button>
+      <button type="button" data-pdf-mode="split" aria-pressed="false">Split PDF</button>
+    </div>
+
+    <form id="pdf-merge-form">
+      <fieldset class="pdf-tool-fields">
+        <button class="pdf-tool-picker" type="button">
+          <span class="pdf-tool-picker-icon" aria-hidden="true">+</span>
+          <strong>Add PDF files</strong>
+          <small>Choose files or drop them here</small>
+        </button>
+        <input type="file" accept=".pdf,application/pdf" multiple hidden>
+        <ol class="pdf-tool-files" aria-label="Files in merge order"></ol>
+        <p class="pdf-tool-help" hidden>Leave a range blank to include all pages. Use the arrows to change file order.</p>
+        <button class="pdf-tool-action" type="submit" hidden>Merge &amp; Download</button>
+      </fieldset>
+    </form>
+
+    <form id="pdf-split-form" hidden>
+      <fieldset class="pdf-tool-fields">
+        <button class="pdf-tool-picker" type="button">
+          <span class="pdf-tool-picker-icon" aria-hidden="true">✂︎</span>
+          <strong class="pdf-tool-split-name">Choose a PDF</strong>
+          <small class="pdf-tool-split-detail">Choose one file or drop it here</small>
+        </button>
+        <input type="file" accept=".pdf,application/pdf" hidden>
+        <div class="pdf-tool-split-range" hidden>
+          <label for="pdf-split-range">Pages to extract</label>
+          <input type="text" id="pdf-split-range" placeholder="e.g. 1–3, 5, 8" autocomplete="off" spellcheck="false">
+          <p class="pdf-tool-help">Separate pages and ranges with commas. The selected pages are saved as one PDF.</p>
+          <button class="pdf-tool-action" type="submit">Extract &amp; Download</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p id="pdf-tool-status" class="pdf-tool-status" role="status" aria-live="polite"></p>
+    <a id="pdf-tool-download" class="pdf-tool-download" hidden>Download again</a>
+    <p class="pdf-tool-privacy">Your files are processed in this browser.</p>
+  </div>
+</dialog>
 
 <footer>
   <p>© 2026 MD. ABDUR RAHMAN · Creativity × Technology × Organization</p>
