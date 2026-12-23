@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "dimension": 8192,
+  "feature": "case-sensitive signed-free FNV-1a char ngrams 1-4 / L2",
+  "dataset": "Tatoeba per-language CC0 Bengali / English 2026-12-23",
+  "source_sentences": {
+    "bn": 7151,
+    "en_used": 14302
+  },
+  "legacy": {
+    "scale": 0.00033494053059257567,
+    "bias": 0.10538511723279953,
+    "threshold": 0.97,
+    "eval": {
+      "train_examples": 40000,
+      "heldout_examples": 10722,
+      "accuracy_at_0_5": 0.9987,
+      "precision_at_threshold": 0.9998,
+      "recall_at_threshold": 0.945,
+      "auc": 1.0,
+      "confusion_high": [
+        [
+          5360,
+          1
+        ],
+        [
+          295,
+          5066
+        ]
+      ]
+    }
+  },
+  "validity": {
+    "scale": 0.000659064098726958,
+    "bias": 0.6679543852806091,
+    "threshold": 0.8,
+    "eval": {
+      "train_examples": 34000,
+      "heldout_examples": 11152,
+      "accuracy_at_0_5": 0.8825,
+      "precision_at_threshold": 0.9668,
+      "recall_at_threshold": 0.4442,
+      "auc": 0.9487,
+      "confusion_high": [
+        [
+          5491,
+          85
+        ],
+        [
+          3099,
+          2477
+        ]
+      ]
+    }
+  },
+  "limits": "Synthetic Bijoy encoding and artificial corruption examples; scores are uncalibrated model outputs, not probabilities of real-document correctness."
+}
