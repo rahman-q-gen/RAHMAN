@@ -1,282 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MD. Abdur Rahman — IT Professional, Graphic Designer and Data Management Specialist.">
-  <title>MD. Abdur Rahman | Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="pdf-tool.css">
-  <script src="pdf-lib.min.js" defer></script>
-  <script src="pdf-tool.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Bijoy to Unicode Converter</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header class="site-header">
-  <nav class="navbar">
-    <a href="#home" class="brand">MD. ABDUR RAHMAN</a>
-
-    <div class="nav-menu">
-      <a href="#home" class="nav-link active">HOME</a>
-      <a href="#about" class="nav-link">ABOUT</a>
-      <a href="#work" class="nav-link">WORK</a>
-      <a href="#services" class="nav-link">SERVICES</a>
-      <a href="#contact" class="nav-link">CONTACT</a>
-      <a href="MD-Abdur-Rahman-CV.pdf" class="cv-btn" download>↓ DOWNLOAD CV</a>
-      <a href="mailto:md.abdur.rahman.career@gmail.com?subject=Project%20Inquiry" class="hire-btn">HIRE ME ↗</a>
-    </div>
-
-    <button class="menu-toggle" aria-label="Open menu">☰</button>
-  </nav>
-</header>
-
 <main>
-  <section id="home" class="hero">
-    <div class="hero-glow glow-one"></div>
-    <div class="hero-glow glow-two"></div>
-
-    <div class="hero-inner">
-      <div class="eyebrow">✦ WELCOME TO MY DIGITAL SPACE ✦</div>
-      <h1>MD. ABDUR <span>RAHMAN</span></h1>
-      <p class="hero-role">IT Professional <b>|</b> Graphic Designer <b>|</b> Data Management Specialist</p>
-      <p class="hero-motto">Creativity <span>+</span> Technology <span>+</span> Organization</p>
-
-      <div class="hero-actions">
-        <a href="#work" class="primary-btn">EXPLORE MY WORK ↗</a>
-        <a href="#contact" class="secondary-btn">CONTACT ME</a>
-      </div>
-
-      <div class="hero-tags">
-        <span>CREATIVE</span>
-        <span>PROFESSIONAL</span>
-        <span>TECH FOCUSED</span>
-        <span>OPEN TO PROJECTS</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section about">
-    <div class="section-head">
-      <span>01 — ABOUT ME</span>
-      <h2>Professional Profile</h2>
-    </div>
-
-    <div class="about-grid">
-      <div>
-        <p class="lead">I am an <strong>IT Professional, Graphic Designer, and Data Management Specialist</strong> who enjoys combining technology, creativity, and organization to create polished digital solutions.</p>
-        <p>My professional interests include:</p>
-        <div class="interest-list">
-          <span>✦ Microsoft Office & productivity</span>
-          <span>✦ Data entry and data management</span>
-          <span>✦ Document formatting and processing</span>
-          <span>✦ Graphic and visual design</span>
-          <span>✦ PowerPoint presentation design</span>
-          <span>✦ Photoshop and Illustrator</span>
-          <span>✦ Computer and digital solutions</span>
-          <span>✦ Structured workflow development</span>
-        </div>
-        <div class="vision">
-          <small>MY VISION</small>
-          <p>Create smart digital solutions where professional design meets productivity.</p>
-        </div>
-      </div>
-
-     <div class="profile-wrap">
-  <div class="floating-orb"></div>
-
-  <div class="profile-card">
-    <div class="avatar">
-      <img src="./profile.png" alt="Profile Photo">
-    </div>
-
-    <h3>MD. ABDUR RAHMAN</h3>
-    <p>IT Professional · Graphic Designer · Data Management Specialist</p>
-    <div class="status">● BUILDING & LEARNING</div>
-  </div>
+<a class="portfolio-back" href="../index.html#work">← Back to portfolio</a>
+<header><div class="logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h8"/></svg></div><div><h1>Bijoy to Unicode Converter</h1><p>Version 4.1 · Local AI review, two-way mapping checks and Word Field Code protection.</p></div></header>
+<section class="panel" aria-label="Converter">
+<div class="controls">
+<div><span class="label">Conversion direction</span><div class="direction"><label><input type="radio" name="direction" value="b2u" checked> Bijoy → Unicode</label><label><input type="radio" name="direction" value="u2b"> Unicode → Bijoy</label></div></div>
+<div><label for="target" class="label">Output font</label><div class="fontrow"><input type="text" id="target" value="BCC Purno" list="fonts" maxlength="100" autocomplete="off" spellcheck="false"><datalist id="fonts"></datalist></div></div>
+<div class="source-row"><span id="source-label">Source: auto-detect recognized Bijoy fonts, including SutonnyMJ.</span><details><summary>Advanced font settings</summary><div class="advanced-grid"><div><label for="aliases" class="label">Additional Bijoy source fonts</label><input type="text" id="aliases" placeholder="e.g. My Bangla ANSI Font"><small>Comma-separated exact font names. Only include SutonnyMJ-compatible ANSI fonts.</small></div><div><label for="english" class="label">English protection</label><label><input type="checkbox" id="english"> Guess English words in legacy font runs</label><small>Off by default. Guessing can miss Bangla words that resemble English.</small></div><div><label class="label">Strict review mode</label><label><input type="checkbox" id="strict"> Block DOCX download if any issue needs review</label><small>Structural verification always runs, even when this is off.</small></div><div><label class="label">Unicode field-result font only</label><label><input type="checkbox" id="field-fonts"> Apply selected Unicode font to safe Bengali field results</label><small>Only the complex-script font slot in eligible cached Bengali results changes. Formula instructions remain untouched.</small></div></div></details></div>
 </div>
-
+<label class="ai-opt"><input type="checkbox" id="ai-review" checked><span><b>Local AI review</b><small>Detect possible legacy fonts and suggest reversible character-order repairs. Lower-confidence exact reorder candidates are marked for manual review. No API key or data upload.</small></span></label>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop or choose a Word file">
+<svg class="dropicon" width="41" height="41" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16l4-4 4 4M12 12v8M20 16.5A5 5 0 0 0 18 7a6 6 0 0 0-11.6 1.5A4 4 0 0 0 4 16"/></svg>
+<strong>Drop your Word file here or choose one</strong><small>.docx only · Maximum 20 MB</small><button class="primary" id="choose" type="button">Choose .docx file</button><input type="file" hidden id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
 </div>
+<div class="file" id="selected" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ac1ff" stroke-width="1.7"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h8"/></svg><div class="fileinfo"><div class="filename" id="filename"></div><small id="filesize"></small></div><button type="button" id="remove">Remove</button></div>
+<div class="actions"><button id="convert" type="button" class="primary" disabled><span id="convert-label">Convert file</span></button><a id="download" class="action secondary" hidden download>Download DOCX</a><a id="report-download" class="action secondary" hidden download>Download audit</a><span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Files never leave your device</span></div>
+<div class="progress" id="progress" hidden aria-live="polite"><small id="progress-text"></small><div role="progressbar" aria-label="Conversion progress" class="track"><div class="bar" id="bar"></div></div></div>
+<div id="status" class="status" hidden role="status" aria-live="polite"></div>
 </section>
-
-  <section id="work" class="section">
-    <div class="section-head">
-      <span>02 — MY WORK</span>
-      <h2>Creative Projects & Tools</h2>
-      <p>Turning ideas and raw information into organized, attractive and practical digital work.</p>
-    </div>
-
-    <div class="project-grid">
-      <article class="card qg-feature-card">
-        <div class="qg-card-badge">LIVE TOOL</div>
-        <div class="card-icon">📝</div>
-        <h3>Question Generator</h3>
-        <p>Upload a table-based Admin DOCX and instantly generate shuffled Set A-D (or more), with optional A-D option shuffle and automatically remapped answers.</p>
-        <a href="question-generator.html" class="project-link">OPEN QUESTION GENERATOR <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🎨</div>
-        <h3>Graphic Design</h3>
-        <p>Banner Design, Poster Design, Social Media Graphics, Image Editing, Illustrator Artwork and Promotional Graphics.</p>
-      </article>
-
-      <article class="card">
-        <details class="pdf-project-details">
-          <summary class="pdf-project-summary">
-            <span class="card-icon" aria-hidden="true">📊</span>
-            <h3>Data &amp; Document Projects</h3>
-            <span class="pdf-project-description">Excel-Based Solutions, Data Cleaning, Data Entry, Document Processing, Spreadsheet Formatting and Structured Data Management.</span>
-          </summary>
-          <button class="pdf-project-launch" type="button" aria-haspopup="dialog" aria-controls="pdf-tool-dialog">
-            <span class="pdf-project-file" aria-hidden="true">PDF</span>
-            <strong>PDF Merge &amp; Split</strong>
-            <span class="pdf-project-arrow" aria-hidden="true">↗</span>
-          </button>
-        </details>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📽️</div>
-        <h3>Presentation Design</h3>
-        <p>Professional PowerPoint slides, academic presentations and business presentation design.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="services" class="section services">
-    <div class="section-head">
-      <span>03 — SERVICES</span>
-      <h2>Services I Provide</h2>
-    </div>
-
-    <div class="service-grid">
-      <article class="service-card"><b>📝</b><h3>DOCUMENTS</h3><p>Professional Word Documents, Document Formatting, Editing & Cleanup, Reports & Structured Files.</p></article>
-      <article class="service-card"><b>📊</b><h3>DATA</h3><p>Excel Data Management, Data Entry, Data Cleaning and Spreadsheet Organization.</p></article>
-      <article class="service-card"><b>🎨</b><h3>DESIGN</h3><p>Banner Design, Poster Design, Image Editing and Creative Graphics.</p></article>
-      <article class="service-card"><b>📽️</b><h3>PRESENTATION</h3><p>PowerPoint Design, Professional Slides, Academic Presentations and Business Presentations.</p></article>
-      <article class="service-card"><b>🗂️</b><h3>MANAGEMENT</h3><p>File Organization, Document Processing, Structured Workflow and Digital Records.</p></article>
-      <article class="service-card"><b>💻</b><h3>IT SOLUTIONS</h3><p>Computer Operations, Digital Productivity, Web & Internet Tools and General IT Support.</p></article>
-    </div>
-  </section>
-
-  <section class="section toolkit">
-    <div class="section-head">
-      <span>04 — TOOLKIT</span>
-      <h2>My Creative Toolkit</h2>
-    </div>
-    <div class="tool-groups">
-      <div><h3>Microsoft Productivity</h3><div class="pills"><span>Microsoft Word</span><span>Microsoft Excel</span><span>PowerPoint</span></div></div>
-      <div><h3>Creative Design</h3><div class="pills"><span>Adobe Photoshop</span><span>Adobe Illustrator</span></div></div>
-      <div><h3>Digital Workspace</h3><div class="pills"><span>GitHub</span><span>Windows</span><span>Google Drive</span><span>Google Chrome</span></div></div>
-    </div>
-  </section>
-
-  <section class="section growth">
-    <div class="section-head">
-      <span>05 — GROWTH</span>
-      <h2>Currently Leveling Up</h2>
-    </div>
-    <div class="growth-grid">
-      <div><b>📊</b><strong>ADVANCED EXCEL</strong><small>Data · Formula · Reporting</small></div>
-      <div><b>🎨</b><strong>GRAPHIC DESIGN</strong><small>Creative Visuals</small></div>
-      <div><b>📽️</b><strong>PRESENTATION</strong><small>Premium Slide Design</small></div>
-      <div><b>💻</b><strong>IT SKILLS</strong><small>Digital Solutions</small></div>
-      <div><b>🌐</b><strong>WEB TECHNOLOGY</strong><small>Learning & Exploring</small></div>
-    </div>
-  </section>
-
-  <section class="section philosophy">
-    <div class="section-head">
-      <span>06 — PHILOSOPHY</span>
-      <h2>My Digital Philosophy</h2>
-    </div>
-    <div class="philosophy-box">
-      <div>💡 <strong>THINK</strong></div>
-      <div>🎨 <strong>DESIGN</strong></div>
-      <div>📊 <strong>ORGANIZE</strong></div>
-      <div>🚀 <strong>CREATE</strong></div>
-      <div>✨ <strong>IMPROVE</strong></div>
-    </div>
-    <p class="formula">CREATIVITY + TECHNOLOGY + CONSISTENCY = GROWTH</p>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="contact-inner">
-      <span>07 — LET'S CONNECT</span>
-      <h2>Let's Create Something Amazing</h2>
-      <p>Have a project in mind? Let's connect and discuss how I can help.</p>
-
-      <div class="contact-actions">
-        <a href="mailto:md.abdur.rahman.career@gmail.com?subject=Project%20Inquiry" class="hire-btn big">HIRE ME ↗</a>
-        <a href="MD-Abdur-Rahman-CV.pdf" class="cv-btn big" download>↓ DOWNLOAD CV</a>
-      </div>
-
-      <div class="contact-info">
-        <a href="mailto:md.abdur.rahman.career@gmail.com">md.abdur.rahman.career@gmail.com</a>
-    </div>
-  </section>
+<div class="footer">
+<div class="feature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 22 8-4V6l-8-4-8 4v12zM9 12l2 2 4-5"/></svg><div><b>Local processing</b> No server or upload required.</div></div>
+<div class="feature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><div><b>Integrity verification</b> WebAssembly/JavaScript checksums, byte comparison and XML structure verification.</div></div>
+<div class="feature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M4 6h6M4 18h6M15 6h5l-5 6h5M15 18h5"/></svg><div><b>Equation protection</b> Nested field parsing, EQ switch inventory and protected math instructions.</div></div>
+</div>
+<p class="notice">Font changes can affect line wrapping or pagination in Word. Install your selected output font before opening the file. Field formulas, embedded objects and symbol glyph codes remain protected. Ambiguous, unmappable or non-reversible text is flagged for manual review. Strict review mode blocks download if any issue is flagged. Otherwise a flagged file requires your confirmation before download.</p>
 </main>
-
-<dialog id="pdf-tool-dialog" class="pdf-tool-dialog" aria-labelledby="pdf-tool-title">
-  <div class="pdf-tool-panel">
-    <button type="button" class="pdf-tool-close" aria-label="Close PDF tool">×</button>
-    <h2 id="pdf-tool-title">PDF Merge &amp; Split</h2>
-
-    <div class="pdf-tool-modes" role="group" aria-label="PDF operation">
-      <button type="button" data-pdf-mode="merge" aria-pressed="true" autofocus>Merge PDF</button>
-      <button type="button" data-pdf-mode="split" aria-pressed="false">Split PDF</button>
-    </div>
-
-    <form id="pdf-merge-form">
-      <fieldset class="pdf-tool-fields">
-        <button class="pdf-tool-picker" type="button">
-          <span class="pdf-tool-picker-icon" aria-hidden="true">+</span>
-          <strong>Add PDF files</strong>
-          <small>Choose files or drop them here</small>
-        </button>
-        <input type="file" accept=".pdf,application/pdf" multiple hidden>
-        <ol class="pdf-tool-files" aria-label="Files in merge order"></ol>
-        <p class="pdf-tool-help" hidden>Leave a range blank to include all pages. Use the arrows to change file order.</p>
-        <button class="pdf-tool-action" type="submit" hidden>Merge &amp; Download</button>
-      </fieldset>
-    </form>
-
-    <form id="pdf-split-form" hidden>
-      <fieldset class="pdf-tool-fields">
-        <button class="pdf-tool-picker" type="button">
-          <span class="pdf-tool-picker-icon" aria-hidden="true">✂︎</span>
-          <strong class="pdf-tool-split-name">Choose a PDF</strong>
-          <small class="pdf-tool-split-detail">Choose one file or drop it here</small>
-        </button>
-        <input type="file" accept=".pdf,application/pdf" hidden>
-        <div class="pdf-tool-split-range" hidden>
-          <label for="pdf-split-range">Pages to extract</label>
-          <input type="text" id="pdf-split-range" placeholder="e.g. 1–3, 5, 8" autocomplete="off" spellcheck="false">
-          <p class="pdf-tool-help">Separate pages and ranges with commas. The selected pages are saved as one PDF.</p>
-          <button class="pdf-tool-action" type="submit">Extract &amp; Download</button>
-        </div>
-      </fieldset>
-    </form>
-
-    <p id="pdf-tool-status" class="pdf-tool-status" role="status" aria-live="polite"></p>
-    <a id="pdf-tool-download" class="pdf-tool-download" hidden>Download again</a>
-    <p class="pdf-tool-privacy">Your files are processed in this browser.</p>
-  </div>
-</dialog>
-
-<footer>
-  <p>© 2026 MD. ABDUR RAHMAN · Creativity × Technology × Organization</p>
-</footer>
-
-<script>
-  const toggle = document.querySelector('.menu-toggle');
-  const menu = document.querySelector('.nav-menu');
-  toggle.addEventListener('click', () => menu.classList.toggle('open'));
-
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => menu.classList.remove('open'));
-  });
-</script>
-
+<script src="lib/jszip.min.js"></script>
+<script src="lib/bijoy-engine.js"></script>
+<script src="ai-model.js"></script>
+<script src="converter.js"></script>
 </body>
 </html>
