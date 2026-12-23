@@ -1,0 +1,2 @@
+-r requirements-postgresql.txt
+redis>=5.0,<7

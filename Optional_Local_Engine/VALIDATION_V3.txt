@@ -1,0 +1,102 @@
+RESIZE FILE V3.0 — Release Validation
+======================================
+Tested Linux/Chromium, FastAPI/Uvicorn, SQLite, Python/PyMuPDF. Optional PostgreSQL
+adapter and Docker Compose supplied; PostgreSQL & Docker runtime unavailable here,
+so their runtime integration is NOT verified. Native Windows GUI not run.
+Existing 35 tool choices preserved; selected browser regression cases passed.
+FastAPI backend tests used a synthetic ~211.5 MB DOCX; not a real 10 GB HTTP upload.
+Direct mode: exact 10,000,000,000-byte highly compressible synthetic sparse ZIP64
+DOCX-shaped archive processed on disk again. Not a normal book, and no guarantee
+that real documents compress so much; 10 GB PDF NOT tested. The synthetic direct
+test used unchanged V2 processing engine (V3 adds transfer, DB and worker integrity).
+Independent output filename/length/CRC comparison passed; SHA-256 verified by engine.
+Previous 320-page ~573.75 MB generated PDF test: ~245.22 MB, text/geometry verified;
+see VALIDATION_V2.txt. V3 does not claim universal compression rate, speed, or visual equivalence.
+Browser remains 150 MB total; FastAPI/Direct PDF/DOCX input cap is 10 GB.
+
+--- FastAPI/SQLite integration ---
+PASS FastAPI / SQL capabilities
+PASS local authorization, invalid host, >10GB rejected
+PASS SHA mismatch rejected; interrupted transfer offset/receipt survives server restart
+PASS persistent streamed compression 211537558 -> 2026189
+PASS completed history and HTTP range after restart
+PASS SQL job + receipts, deletion cleanup
+PASS partial job cancellation and disk cleanup
+PASS OpenAPI JSON and upload contract
+PASS committed disk input tampering caught before processing: Disk input does not match upload receipt.
+
+--- Browser resume ---
+PASS same-name/size wrong prefix rejected by SHA-256
+PASS browser resume from saved SQL receipt: sample-resized.docx
+91.2 KB · original 1.82 MB · 95.0% smaller · target 300.0 KB · MET · Unchanged package parts SHA-256 verified; 1 supported media entry(s) optimized. · Target met.
+Download
+
+--- Static GitHub-style smoke test ---
+STATIC page secure context: true badge: Private browser mode
+PASS STATIC compression sample-resized.pdf
+216.2 KB · original 1.80 MB · 88.0% smaller · target 300.0 KB · MET · Verified page count; 1 supported image(s) recompressed
+Download
+PASS static no external HTTP requests or page errors
+PASS portfolio menu [
+  'PDF PDF Merge & Split ↗',
+  'DOCX Bijoy to Unicode Converter ↗',
+  'KB/MB Resize File ↗'
+]
+PASS Resize File link
+
+--- Direct 10 GB synthetic test ---
+Input: 10,000,000,000 bytes | Free output disk: 17,733,255,168 bytes
+WARNING: below recommended scratch space (2x input + 512 MB). Highly compressed results may fit; other inputs may fail without touching original.
+DONE | Elapsed 38.6s | Output: 45,451,033 bytes | Target MET | Unchanged package parts SHA-256 verified; 0 supported media entry(s) optimized.
+
+--- Browser regression suite (V3 initial integration) ---
+tools 35
+PASS pdfcompress pdfcompress-sample-resized.pdf 216232 sample-resized.pdf
+216.2 KB · original 1.80 MB · 88.0% smaller · target 300.0 KB · MET · Verified page count; 1 supported image(s) recompressed
+Download
+PASS docxcompress docxcompress-sample-resized.docx 211828 sample-resized.docx
+211.8 KB · original 1.82 MB · 88.4% smaller · target 250.0 KB · MET · Protected non-media entries SHA-256 verified; 1 image(s) optimized
+Download
+PASS imgcompress imgcompress-photo-resized.jpg 65038 photo-resized.jpg
+65.0 KB · original 1.79 MB · 96.4% smaller · target 80.0 KB · MET · Image processed; check visual quality
+Download
+PASS increase increase-small-resized.pdf 20000 small-resized.pdf
+20.0 KB · original 786 B · 2444.5% larger · target 20.0 KB · MET · Exact size verified
+Download
+PASS pdfimg pdfimg-sample-images.zip 279302 sample-images.zip
+279.3 KB
+Download
+PASS pdfword pdfword-small.docx 1101 small.docx
+1.1 KB · Editable extracted text; original layout not reconstructed
+Download
+PASS merge merge-merged.pdf 1796576 merged.pdf
+1.80 MB
+Download
+PASS split split-sample-split.zip 3572018 sample-split.zip
+3.57 MB
+Download
+PASS imgresize imgresize-photo-imgresize.png 363307 photo-imgresize.png
+363.3 KB · original 1.79 MB · 79.7% smaller · Output image
+Download
+PASS cropdf cropdf-sample-cropdf.pdf 1796311 sample-cropdf.pdf
+1.80 MB
+Download
+PASS number number-sample-number.pdf 1796938 sample-number.pdf
+1.80 MB
+Download
+PASS sign sign-small-signed.pdf 4079424 small-signed.pdf
+4.08 MB · Visual signature only
+Download
+PASS pdfcompress server-pdfcompress-sample-resized.pdf 119123 sample-resized.pdf
+119.1 KB · original 1.80 MB · 93.4% smaller · target 250.0 KB · MET · All extracted text and page geometry SHA-256 checked; embedded images optimized (review quality) · Target met.
+Download
+PASS docxcompress server-docxcompress-sample-resized.docx 173922 sample-resized.docx
+173.9 KB · original 1.82 MB · 90.5% smaller · target 250.0 KB · MET · Unchanged package parts SHA-256 verified; 1 supported media entry(s) optimized. · Target met.
+Download
+PASS protect protect-small-protect.pdf 1334 small-protect.pdf
+1.3 KB · original 786 B · 69.7% larger · PDF encrypted (AES-256). Keep your password.
+Download
+PASS unlock unlock-protect-small-protect-unlock.pdf 786 protect-small-protect-unlock.pdf
+786 B · original 1.3 KB · 41.1% smaller · Password removed using the provided open password.
+Download
+PASS mobile width; page errors []

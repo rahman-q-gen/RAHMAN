@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: resize
+      POSTGRES_USER: resize
+      POSTGRES_PASSWORD: ${RESIZE_DB_PASSWORD:?Set RESIZE_DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resize -d resize"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  engine:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      RESIZE_TMP: /data/jobs
+      RESIZE_REDIS_URL: redis://redis:6379/0
+      RESIZE_WORKERS: 1
+      RESIZE_DATABASE_URL: postgresql://resize:${RESIZE_DB_PASSWORD:?Set RESIZE_DB_PASSWORD in .env}@db:5432/resize
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - jobs:/data
+    init: true
+    stop_grace_period: 30s
+volumes:
+  pgdata:
+  jobs:
