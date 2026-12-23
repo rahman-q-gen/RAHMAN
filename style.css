@@ -734,36 +734,3 @@ footer{text-align:center;padding:30px 20px;color:#748096;font-size:12px}
       0 0 9px rgba(255,45,149,.55);
   }
 }
-
-
-/* BIJOY CONVERTER — isolated project link, independent of PDF tool JS */
-.bijoy-project-link{
-  display:grid;
-  grid-template-columns:36px minmax(0,1fr) 16px;
-  align-items:center;
-  gap:11px;
-  width:100%;
-  min-height:58px;
-  margin-top:10px;
-  padding:10px 12px;
-  border:1px solid rgba(140,127,245,.55);
-  border-radius:12px;
-  background:linear-gradient(115deg,rgba(28,42,72,.95),rgba(21,25,44,.98));
-  color:var(--text,#f8fafc);
-  text-align:left;
-  transition:border-color .2s,background .2s,box-shadow .2s;
-}
-.bijoy-project-file{
-  display:grid;place-items:center;
-  width:36px;height:34px;border-radius:7px;
-  background:linear-gradient(145deg,#2b4b8b,#49327f);
-  color:#e8efff;font-size:9px;font-weight:900;letter-spacing:.15px;
-}
-.bijoy-project-link strong{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-.bijoy-project-arrow{color:#afa1ff;font-size:15px;text-align:right}
-.bijoy-project-link:hover{
-  border-color:#a498ff;
-  background:linear-gradient(115deg,#223760,#262348);
-  box-shadow:0 5px 16px rgba(112,81,237,.18);
-}
-.bijoy-project-link:focus-visible{outline:2px solid var(--cyan,#00e5ff);outline-offset:3px}
