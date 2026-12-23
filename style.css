@@ -767,3 +767,10 @@ footer{text-align:center;padding:30px 20px;color:#748096;font-size:12px}
   box-shadow:0 5px 16px rgba(112,81,237,.18);
 }
 .bijoy-project-link:focus-visible{outline:2px solid var(--cyan,#00e5ff);outline-offset:3px}
+
+
+/* Resize File: third document project option; only applies to the new link. */
+.pdf-project-details.document-project-details > .document-tool-card.document-tool-resize{
+  --tool-accent:#ffd396;--tool-border:#c98140;--tool-bg-start:#4c3525;--tool-bg-end:#30243c;
+  --tool-icon-start:#d5923e;--tool-icon-end:#ae5539;--tool-shadow:rgba(222,150,69,.18);
+}
